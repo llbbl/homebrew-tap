@@ -8,28 +8,28 @@
 class Agentsync < Formula
   desc "Provision Claude Code agents into projects as symlinks from one canonical repo"
   homepage "https://github.com/agentic-tooling/agentsync"
-  version "0.0.1"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.0.1/agentsync-v0.0.1-darwin-arm64.tar.gz"
-      sha256 "3a0ed1857ef09b269cf74ac4ccfaf039d64c5c6f2b8cefe3661611c054b361cd"
+      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.7.0/agentsync-v0.7.0-darwin-arm64.tar.gz"
+      sha256 "4d66404567e9b7a763571dc0f5ccb4d2483c6b581e2f107084431e614f3dbf52"
     end
     on_intel do
-      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.0.1/agentsync-v0.0.1-darwin-amd64.tar.gz"
-      sha256 "5d6aaf2568b6c9185b053779c54a7ea5e9210ab48fc9c2f5b11d43c139714739"
+      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.7.0/agentsync-v0.7.0-darwin-amd64.tar.gz"
+      sha256 "1ba13c60cceb028d7740f75459de3266486c7e8e6c5f05e8724a6cac762835a2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.0.1/agentsync-v0.0.1-linux-arm64.tar.gz"
-      sha256 "6da0617e134221b95b8b0ab9880f2a77947590daf19d31ac024978da54502032"
+      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.7.0/agentsync-v0.7.0-linux-arm64.tar.gz"
+      sha256 "87080db42dde023b858c765f3adbac5355d18c589f4f9b4903247a948987a0d3"
     end
     on_intel do
-      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.0.1/agentsync-v0.0.1-linux-amd64.tar.gz"
-      sha256 "118720b4ff09c1831a478cf7ca5b010139dc8d668b5e523af85ed51b04de0385"
+      url "https://github.com/agentic-tooling/agentsync/releases/download/v0.7.0/agentsync-v0.7.0-linux-amd64.tar.gz"
+      sha256 "0ac30c2c459c6cd7846402d0faf6a47285ea8cbc06a2160272233220d4181de5"
     end
   end
 
