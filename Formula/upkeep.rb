@@ -8,28 +8,28 @@
 class Upkeep < Formula
   desc "JS/TS repository maintenance toolkit built with Bun"
   homepage "https://github.com/llbbl/upkeep"
-  version "0.6.10"
+  version "0.6.11"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/llbbl/upkeep/releases/download/v0.6.10/upkeep_0.6.10_darwin_arm64.tar.gz"
-      sha256 "557271264d516657ea80d83bb881d19f394beb53e2721be8d8e3496d10062a9c"
+      url "https://github.com/llbbl/upkeep/releases/download/v0.6.11/upkeep_0.6.11_darwin_arm64.tar.gz"
+      sha256 "7dcc6c7ab2cea608a2e410ddca83b1ae1c4976d2e6c2bc5f7dab8a1e68816512"
     end
     on_intel do
-      url "https://github.com/llbbl/upkeep/releases/download/v0.6.10/upkeep_0.6.10_darwin_amd64.tar.gz"
-      sha256 "7abac693f9ca3f78b7fd23b94999dce27750a562997b18fe977214c019eebed5"
+      url "https://github.com/llbbl/upkeep/releases/download/v0.6.11/upkeep_0.6.11_darwin_amd64.tar.gz"
+      sha256 "6aa25b857829a0ba488eef16ab3ae04e85496fa4651787fd6df7bc32244364f2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/llbbl/upkeep/releases/download/v0.6.10/upkeep_0.6.10_linux_arm64.tar.gz"
-      sha256 "b99fa38418cc47519ffd1d05a2a39b026591d53a2fddf69bde5bd39e9fc63889"
+      url "https://github.com/llbbl/upkeep/releases/download/v0.6.11/upkeep_0.6.11_linux_arm64.tar.gz"
+      sha256 "0cabb324efe0d014f7943c444517fbd6a97351cf8dcd85a9e935a897a16bd38c"
     end
     on_intel do
-      url "https://github.com/llbbl/upkeep/releases/download/v0.6.10/upkeep_0.6.10_linux_amd64.tar.gz"
-      sha256 "f78174f082691f5a3a039e6c7f96f58dae2117f70da4f5b2759809895dab2d6c"
+      url "https://github.com/llbbl/upkeep/releases/download/v0.6.11/upkeep_0.6.11_linux_amd64.tar.gz"
+      sha256 "43b52c28c8de3b6a5f14e5c600a51a86b69e155c98f129cae5f56f5793904f4a"
     end
   end
 
