@@ -8,28 +8,28 @@
 class Dfm < Formula
   desc "Manage, version, and AI-improve dotfiles with a private backup repo"
   homepage "https://github.com/llbbl/dotfiles-manager"
-  version "1.14.10"
+  version "1.14.11"
   license "FSL-1.1-MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.10/dfm_1.14.10_darwin_arm64.tar.gz"
-      sha256 "725ef47cd0c391803ab6476e9bf38e0b3f001687b39eac69ba7c038b14270e32"
+      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.11/dfm_1.14.11_darwin_arm64.tar.gz"
+      sha256 "378ae3bbbb36238b7330d8e99bf2405d72d89314038b171a3f8b1ad694e9fc8d"
     end
     on_intel do
-      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.10/dfm_1.14.10_darwin_amd64.tar.gz"
-      sha256 "82c8368afcdc509f1bc78f4730d5bff1c011cc49c3465fe66f1b9be8fd0a1a3e"
+      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.11/dfm_1.14.11_darwin_amd64.tar.gz"
+      sha256 "4fdaf4c374a4cc0062c980ceb1a14a98491cd43e1b5cc6d884c73c29c09929e6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.10/dfm_1.14.10_linux_arm64.tar.gz"
-      sha256 "e32be7ed55bc1a8efef8ade235af0b0f045de3b3f18f00424321c59a67cfd520"
+      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.11/dfm_1.14.11_linux_arm64.tar.gz"
+      sha256 "4f19e575e9f7e624a2d0dd2aa64761c98e5ab51dce657a45b063fda953f019d9"
     end
     on_intel do
-      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.10/dfm_1.14.10_linux_amd64.tar.gz"
-      sha256 "8f1317fe8b5c383b8236b899e7438d2f80c0931e148dafb24ecded34237497e7"
+      url "https://github.com/llbbl/dotfiles-manager/releases/download/v1.14.11/dfm_1.14.11_linux_amd64.tar.gz"
+      sha256 "5390c59d7fdb505c23d0f98894772622b617f388dcbf2235283f7810918e3cd1"
     end
   end
 
