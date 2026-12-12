@@ -46,35 +46,36 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Latest stable release (isLatest excludes drafts and prereleases).
-          line=$(gh release list --repo "$UPSTREAM" --limit 30 \
-                   --json tagName,publishedAt,isLatest \
-                   --jq 'map(select(.isLatest)) | first | "\(.tagName)\t\(.publishedAt)"')
-          tag=${line%%$'\t'*}
-          published=${line#*$'\t'}
-          if [ -z "$tag" ] || [ "$tag" = "null" ]; then
-            echo "No stable upstream release found; nothing to do."
-            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          if ! test_log=$(bash scripts/release-gate_test.sh 2>&1); then
+            printf '%s\n' "$test_log" >&2
+            exit 1
           fi
 
           current=$(grep -E '^\s*version\s+"' "$FORMULA" | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
-          echo "Upstream latest: $tag (published $published) | formula: v$current"
-
-          if [ "v$current" = "$tag" ]; then
-            echo "Formula already at $tag; nothing to do."
-            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          if gh api "repos/$UPSTREAM/releases/latest" > "$RUNNER_TEMP/release.json" 2> "$RUNNER_TEMP/release-error.log"; then
+            bash scripts/release-gate.sh "$current" "$MIN_AGE_HOURS" "$FORCE" "$(date -u +%s)" \
+              < "$RUNNER_TEMP/release.json" >> "$GITHUB_OUTPUT"
+          else
+            api_status=$?
+            if [ "$(cat "$RUNNER_TEMP/release-error.log")" != "gh: Not Found (HTTP 404)" ]; then
+              cat "$RUNNER_TEMP/release-error.log" >&2
+              exit "$api_status"
+            fi
+            if ! gh api "repos/$UPSTREAM/releases" --paginate > "$RUNNER_TEMP/releases.json"; then
+              exit 1
+            fi
+            if ! jq -es '
+              length > 0 and all(.[]; type == "array") and
+              all(.[][]; (.draft | type == "boolean") and
+                         (.prerelease | type == "boolean") and
+                         (.draft or .prerelease))
+            ' "$RUNNER_TEMP/releases.json" >/dev/null; then
+              echo "::error::Could not confirm the absence of a stable upstream release." >&2
+              exit 1
+            fi
+            echo "No stable upstream release found; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-
-          # Minimum release window: gate on the release's age.
-          age_h=$(( ( $(date -u +%s) - $(date -u -d "$published" +%s) ) / 3600 ))
-          echo "Release age: ${age_h}h (min ${MIN_AGE_HOURS}h, force=${FORCE})"
-          if [ "$age_h" -lt "$MIN_AGE_HOURS" ] && [ "$FORCE" != "true" ]; then
-            echo "Release is within the ${MIN_AGE_HOURS}h hold window; will revisit on a later run."
-            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-
-          echo "skip=false" >> "$GITHUB_OUTPUT"
-          echo "tag=$tag"   >> "$GITHUB_OUTPUT"
 
       - name: Bump formula
         if: steps.rel.outputs.skip != 'true'

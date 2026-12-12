@@ -76,8 +76,17 @@ instead of `llbbl/uncov/uncov`.
 ## Maintaining
 
 Each formula installs a prebuilt binary from its project's GitHub releases.
-Scheduled workflows poll upstream every six hours and regenerate formulas after
-a 24-hour hold. Manual dispatch with `force: true` bypasses the hold.
+Scheduled workflows check upstream every six hours. Updates wait 24 hours after
+the most recent publish, asset creation, or asset modification time. The shared
+`scripts/release-gate.sh` checks release data and decides whether to update;
+run `bash scripts/release-gate_test.sh` to check its behavior locally.
+
+Automatic updates require a higher version. If upstream marks an older version
+as latest, the workflow logs a warning and keeps the existing formula version.
+Manual dispatch with `force: true` allows an update before the waiting period
+ends, but still requires a higher version. For a manual rollback, invoke the
+formula's render script using the desired older tag and that release's checksums,
+then commit the generated formula.
 
 Update the matching `scripts/render-*-formula.sh` (or `scripts/render-formula.sh`
 for `lsm`) for durable formula changes. Release bumps update `version`, artifact
