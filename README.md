@@ -19,7 +19,8 @@ brew trust --formula llbbl/tap/lsm
 brew install lsm
 ```
 
-Replace `lsm` with `dfm`, `upkeep`, `upkeep-oci`, `uncov`, or `agentsync` to trust and install another formula.
+Replace `lsm` with `dfm`, `upkeep`, `cargo-upkeep`, `upkeep-oci`, `uncov`, or
+`agentsync` to trust and install another formula.
 
 ### Trust the whole tap
 
@@ -69,6 +70,7 @@ instead of `llbbl/uncov/uncov`.
 | `lsm` | Per-app, per-environment age-encrypted secrets manager | [llbbl/lsm](https://github.com/llbbl/lsm) |
 | `dfm` | Manage, version, and AI-improve dotfiles with a private backup repo | [llbbl/dotfiles-manager](https://github.com/llbbl/dotfiles-manager) |
 | `upkeep` | JS/TS repository maintenance toolkit built with Bun | [llbbl/upkeep](https://github.com/llbbl/upkeep) |
+| `cargo-upkeep` | Rust project maintenance checks for Cargo projects | [llbbl/upkeep-rs](https://github.com/llbbl/upkeep-rs) |
 | `upkeep-oci` | Maintenance CLI for Dockerfiles and Compose files | [llbbl/upkeep-oci](https://github.com/llbbl/upkeep-oci) |
 | `uncov` | Report files with low test coverage from Vitest/Istanbul output | [llbbl/uncov](https://github.com/llbbl/uncov) |
 | `agentsync` | Provision Claude Code agents into projects as symlinks from one canonical repo | [agentic-tooling/agentsync](https://github.com/agentic-tooling/agentsync) |
@@ -90,6 +92,8 @@ then commit the generated formula.
 
 Update the matching `scripts/render-*-formula.sh` (or `scripts/render-formula.sh`
 for `lsm`) for durable formula changes. Release bumps update `version`, artifact
-URLs, and SHA-256 values. `lsm`, `dfm`, `upkeep`, `upkeep-oci`, and `agentsync` use upstream `checksums.txt`;
+URLs, and SHA-256 values. `lsm`, `dfm`, `upkeep`, `upkeep-oci`, and `agentsync`
+use upstream `checksums.txt`. `cargo-upkeep` reads a separate `.sha256` sidecar
+for each release archive.
 `uncov` ships bare binaries, so its updater downloads the three supported Unix
 binaries and computes their SHA-256 hashes directly.
